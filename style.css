@@ -1,9 +1,9 @@
 /*!
-Theme Name: Lean _s
-Theme URI: https://github.com/elicohenator/lean_s
+Theme Name: Hanagariya
+Theme URI: https://www.hangaria.com
 Author: Eli Cohen
 Author URI: https://www.elicohenator.xyz
-Description: Lean _s is an iteration on Automattic's '_s' theme, used mostly for custom WordPress theme development.
+Description: Update pages for הנגריה. Projects are posts, sections are categories, and each update page lines them up.
 Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: LICENSE
@@ -14,3 +14,31 @@ Tags: custom-menu, featured-images, threaded-comments, translation-ready
 
 .error-404 { margin-top: 5vh;}
   .error-404 header { text-align: center;}
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal;
+}
+
+.screen-reader-text:focus {
+	background: #fff;
+	clip-path: none;
+	color: #000;
+	display: block;
+	font-size: 1rem;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000;
+}

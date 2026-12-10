@@ -1,3 +1,4 @@
+	<?php if ( ! function_exists( 'hanagariya_uses_update_layout' ) || ! hanagariya_uses_update_layout() ) : ?>
 	<footer id="colophon" class="site-footer">
 		<div class="site-info">
 			<a href="<?php echo esc_url( __( 'https://wordpress.org/', '_s' ) ); ?>">
@@ -17,6 +18,7 @@
 				?>
 		</div><!-- .site-info -->
 	</footer><!-- #colophon -->
+	<?php endif; ?>
 </div><!-- #page -->
 
 <?php wp_footer(); ?>

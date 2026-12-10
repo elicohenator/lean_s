@@ -13,6 +13,7 @@
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', '_s' ); ?></a>
 
+	<?php if ( ! function_exists( 'hanagariya_uses_update_layout' ) || ! hanagariya_uses_update_layout() ) : ?>
 	<header id="masthead" class="site-header">
 		<div class="site-branding">
 			<?php
@@ -45,3 +46,4 @@
 			?>
 		</nav><!-- #site-navigation -->
 	</header><!-- #masthead -->
+	<?php endif; ?>

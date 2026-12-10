@@ -35,7 +35,7 @@ add_action('after_setup_theme', '_s_setup');
  */
 function _s_remove_extra_image_sizes(): void
 {
-	$keep = ['thumbnail', 'medium', 'large', '2048x2048'];
+	$keep = ['thumbnail', 'medium', 'medium_large', 'large', '2048x2048', 'hanagariya-column'];
 	foreach (get_intermediate_image_sizes() as $size) {
 		if (!in_array($size, $keep, true)) {
 			remove_image_size($size);
@@ -55,19 +55,9 @@ function _s_scripts(): void
 
 	wp_enqueue_style('_s-style', get_stylesheet_uri(), [], _S_VERSION);
 
-	$screen_css = $template_dir . '/styles/screen.css';
-	if (file_exists($screen_css)) {
-		wp_enqueue_style('_s-screen', $template_dir_uri . '/styles/screen.css', [], filemtime($screen_css));
-	}
-
 	$scripts_js = $template_dir . '/js/scripts.js';
-	if (file_exists($scripts_js)) {
+	if (file_exists($scripts_js) && filesize($scripts_js) > 0) {
 		wp_enqueue_script('_s-scripts', $template_dir_uri . '/js/scripts.js', ['jquery'], filemtime($scripts_js), true);
-	}
-
-	$custom_js = $template_dir . '/js/custom.js';
-	if (file_exists($custom_js)) {
-		wp_enqueue_script('_s-custom', $template_dir_uri . '/js/custom.js', ['jquery'], filemtime($custom_js), true);
 	}
 
 	$navigation_js = $template_dir . '/js/navigation.js';
@@ -110,6 +100,9 @@ require get_template_directory() . '/inc/admin.php';
 
 // ACF options and helpers (optional; requires ACF plugin).
 require get_template_directory() . '/inc/acf.php';
+
+// Update pages, project fields, and front-end behavior.
+require get_template_directory() . '/inc/update.php';
 
 // Load WooCommerce compatibility file.
 if (class_exists('WooCommerce')) {
