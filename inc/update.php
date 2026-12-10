@@ -271,7 +271,19 @@ function hanagariya_the_column( array $column, int $index ): void {
 		$color = $slugs[ ( $index - 1 ) % count( $slugs ) ];
 	}
 
-	$style = $hex_color ? ' style="--c:' . esc_attr( $hex_color ) . '"' : '';
+	$style_vars = array();
+	if ( $hex_color ) {
+		$style_vars[] = '--c:' . esc_attr( $hex_color );
+	}
+	$number_color = sanitize_hex_color( trim( (string) ( $column['number_color'] ?? '' ) ) );
+	if ( $number_color ) {
+		$style_vars[] = '--badge-ink:' . esc_attr( $number_color );
+	}
+	$bg_color = sanitize_hex_color( trim( (string) ( $column['background_color'] ?? '' ) ) );
+	if ( $bg_color ) {
+		$style_vars[] = 'background-color:' . esc_attr( $bg_color );
+	}
+	$style = $style_vars ? ' style="' . implode( ';', $style_vars ) . '"' : '';
 
 	$state   = array( 'eager' => true );
 	$opening = is_array( $column['opening'] ?? null ) ? $column['opening'] : array();

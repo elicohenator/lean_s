@@ -33,7 +33,7 @@ body{background:#e0e0e0;color:var(--ink);font-family:"Sharp",monospace}
 .blk{position:relative}
 
 .badge{width:calc(var(--u)*113);height:calc(var(--u)*113);border-radius:50%;margin:0 auto;
-  display:flex;align-items:center;justify-content:center;color:#fff;background:var(--c);
+  display:flex;align-items:center;justify-content:center;color:var(--badge-ink,#fff);background:var(--c);
   font-family:"AlfaBravo",monospace;font-size:calc(var(--u)*82);line-height:1}
 .badge span{transform:translateY(4%)}
 .title{margin:0;text-align:center;font-family:"Henri",sans-serif;font-weight:400;
