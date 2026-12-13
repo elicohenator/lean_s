@@ -63,11 +63,10 @@ body{background:#e0e0e0;color:var(--ink);font-family:"Sharp",monospace}
 
 :root{--fh:calc(var(--u)*470); --fc:var(--pink); --fd:calc(var(--u)*170)}
 .footer{position:fixed;bottom:0;right:0;left:0;width:100vw;overflow:hidden;height:var(--fh);z-index:5;color:var(--fc);
-  transform:translateY(100%);pointer-events:none;transition:transform .3s ease;
+  transform:translateY(100%);pointer-events:none;transition:transform .3s ease;background:transparent;
   clip-path:polygon(0 var(--fd),calc(var(--u)*54) var(--fd),calc(100% - var(--u)*54) 0,100% 0,100% 100%,0 100%)}
 .footer.is-visible{transform:none;pointer-events:auto}
-.footer .bg{position:absolute;top:0;bottom:0;right:0;display:flex;flex-direction:row;will-change:transform}
-.footer .bg span{flex:0 0 var(--col);height:100%}
+.footer .bg{display:none}
 .footer .sep{position:absolute;top:0;right:calc(var(--u)*54);left:calc(var(--u)*54);width:calc(100% - var(--u)*108);margin:0;height:var(--fd)}
 .ftext{position:absolute;top:calc(var(--u)*55);right:calc(var(--u)*54);margin:0;
   font-family:"SimplerMono",monospace;font-weight:700;font-size:calc(var(--u)*59);line-height:calc(var(--u)*80);text-align:right}
@@ -138,6 +137,5 @@ button.play{cursor:pointer}
   .date{font-size:3.2vw}
   .headline{right:4vw;top:20vw;font-size:8vw}
   .blk--badge{margin-top:58vw}
-  .footer{position:relative;transform:none;height:var(--fh);pointer-events:auto;background:#fff;clip-path:none}
-  .footer .bg{display:none}
+  .footer{position:relative;transform:none;height:var(--fh);pointer-events:auto;background:transparent;clip-path:none}
 }
