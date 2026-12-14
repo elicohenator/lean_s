@@ -70,7 +70,7 @@ add_filter( 'upload_mimes', 'hanagariya_upload_mimes' );
  * @param array<string, string> $mimes    Allowed mimes.
  * @return array<string, string>
  */
-function hanagariya_svg_filetype( array $data, string $file, string $filename, array $mimes ): array {
+function hanagariya_svg_filetype( array $data, string $file, string $filename, ?array $mimes ): array {
 	unset( $file, $mimes );
 	if ( 'svg' === strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) ) {
 		$data['ext']  = 'svg';
