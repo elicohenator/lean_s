@@ -69,7 +69,7 @@
 	}
 
 	function toEmbed( url ) {
-		var yt = url.match( /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/ );
+		var yt = url.match( /(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]+)/ );
 		if ( yt ) {
 			return 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1';
 		}

@@ -229,7 +229,7 @@ add_action( 'wp_head', 'hanagariya_preload_fonts', 2 );
 function hanagariya_the_chrome( array $page, array $options ): void {
 	$logo_id  = (int) ( $options['logo'] ?? 0 );
 	$logo_url = (string) ( $options['logo_url'] ?? '' );
-	$date     = trim( (string) ( $page['date'] ?? '' ) );
+	$date     = wp_date( 'd • m • Y' );
 	$headline = trim( (string) ( $page['headline'] ?? '' ) );
 
 	if ( '' === $headline ) {
@@ -244,9 +244,7 @@ function hanagariya_the_chrome( array $page, array $options ): void {
 		</a>
 	<?php endif; ?>
 	<svg class="fixed diag" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg>
-	<?php if ( '' !== $date ) : ?>
-		<div class="fixed date"><?php echo esc_html( $date ); ?></div>
-	<?php endif; ?>
+	<div class="fixed date"><?php echo esc_html( $date ); ?></div>
 	<h1 class="fixed headline"><?php echo hanagariya_html_lines( $headline ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in hanagariya_html_lines(). ?></h1>
 	<?php
 }
